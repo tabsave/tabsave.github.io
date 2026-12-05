@@ -1,0 +1,51 @@
+TabSave comments, accounts, and moderation setup
+================================================
+
+The comments live inside the website. Supabase provides permanent shared
+storage and sign-in. People can sign in with GitHub, Google, or a TabSave
+email-and-password account. Comments and ratings are public; helpful votes and
+reports are saved with them. Choose a screen name. Never post email addresses,
+full names, schools, or home addresses in a public comment.
+
+Comments stay in setup mode until a site owner connects a Supabase project.
+
+1. Create a Supabase project at supabase.com.
+2. In its SQL Editor, paste the contents of comments-setup.sql and run it.
+   The script creates the comment, vote, and private report tables; public
+   comment reading; authenticated posting; and a short posting rate limit.
+3. In GitHub, open Settings → Developer settings → OAuth Apps → New OAuth App.
+   Set the homepage to your Pages URL and use this callback URL:
+   https://YOUR-PROJECT-REF.supabase.co/auth/v1/callback
+   In Google Cloud Console, create an OAuth client ID for a Web application and
+   add that same URL as an authorized redirect URI. Enable both GitHub and
+   Google under Supabase Authentication → Sign In / Providers. Put each
+   provider's client ID and secret in its Supabase settings only. Never add
+   provider secrets to website files.
+4. TabSave accounts use Supabase's built-in email/password sign-up. Decide
+   whether new accounts need email confirmation in Supabase Authentication.
+   The email is used for sign-in and is never displayed with comments.
+5. In Supabase Authentication → URL Configuration, set Site URL to your exact
+   GitHub Pages address (for example https://YOUR-NAME.github.io/YOUR-REPO/).
+   Add that same address to the allowed redirect URLs.
+6. In Supabase Project Settings → API, copy the Project URL and public
+   anon/publishable key into comments-config.js. The public key is meant to be
+   visible in the website; the SQL row-level-security rules protect the tables.
+   Never use the service-role/secret key in a website.
+7. Upload comments-config.js, comments.js, comments-setup.sql, theme.js,
+   index.html, whats-new.html, styles.css, logo.svg, README.txt,
+   COMMENTS-SETUP.txt, and tabsave.zip to your GitHub Pages root. Keep tabsave.zip
+   beside index.html.
+8. Open the live page and try each sign-in method, a comment with and without a
+   rating, a helpful vote on a rated comment, and a report. Review reports in
+   Supabase Dashboard → Table Editor → comment_reports. Remove a comment in
+   Table Editor → comments; its votes and reports are removed with it.
+
+Helpful votes are limited to one per signed-in account on each rated comment.
+Reports are private and can only be submitted by signed-in users; they are not
+shown in the public feed. Each user can report a comment once. The site owner
+reviews and moderates reports in the Supabase Dashboard.
+
+The site loads Supabase's client from jsDelivr only after the project URL and
+public key are filled in. Supabase receives the account details needed for
+sign-in and stores the public comments. The site does not receive or store
+provider passwords or OAuth client secrets.

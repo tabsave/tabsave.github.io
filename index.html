@@ -13,12 +13,13 @@
   <header class="site-header">
     <a class="brand" href="#top" aria-label="TabSave home"><img src="logo.svg" alt=""><span>TabSave<span class="dot">.</span></span></a>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="#privacy">Privacy</a>
+      <a href="#features">Features</a><a href="whats-new.html">What’s new</a><a href="#how-it-works">How it works</a><a href="#privacy">Privacy</a>
     </nav>
-    <a class="header-cta" href="tabsave.zip" download>Get TabSave <span aria-hidden="true">↗</span></a>
+    <div class="header-actions"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme"><span aria-hidden="true">☾</span></button><a class="header-cta" href="tabsave.zip" download>Get TabSave <span aria-hidden="true">↗</span></a></div>
   </header>
 
   <main id="top">
+    <aside class="backup-alert" aria-label="Update backup reminder"><span class="backup-alert-icon" aria-hidden="true">↥</span><p><strong>Before you update TabSave, export a backup.</strong> Protect your saved tabs, notes, reminders, and settings. <a href="#backup-guide">See the 4-step guide →</a></p></aside>
     <section class="hero section-wrap">
       <div class="hero-copy">
         <div class="eyebrow"><span class="eyebrow-star">✳</span> YOUR LITTLE CORNER OF THE WEB</div>
@@ -66,6 +67,11 @@
       <div class="customize-strip"><div class="theme-dots"><i></i><i></i><i></i><i></i></div><div><b>Make it feel like yours.</b><span>Four color themes and two list styles to choose from.</span></div><span class="strip-sparkle">✳</span></div>
     </section>
 
+    <section id="whats-new" class="whats-new-section section-wrap">
+      <div class="whats-new-heading"><div><div class="eyebrow">THE LATEST</div><h2>What’s new</h2></div><span class="release-pill">TabSave 1.2.0</span></div>
+      <div class="release-card"><span class="release-icon">✳</span><div><h3>A little more to explore</h3><p>Organize tabs into collections, save and reopen a whole window, pin favorites, and set reminders for saved pages. Back up your data with export/import, track your reading streak, and take a break with two offline games.</p><p class="release-date">Recent update · <a href="whats-new.html">Read all release notes →</a></p></div></div>
+    </section>
+
     <section id="how-it-works" class="install-section">
       <div class="section-wrap install-layout">
         <div class="install-copy"><div class="eyebrow">UP AND RUNNING IN A MINUTE</div><h2>A few clicks.<br><em>That’s it.</em></h2><p>TabSave is a small Chrome extension. Download it, add it to Chrome, and your little corner is ready.</p><a class="button button-light" href="tabsave.zip" download>Download TabSave <span aria-hidden="true">↓</span></a><p class="install-requirement">For Chrome on desktop · Free</p></div>
@@ -73,11 +79,38 @@
       </div>
     </section>
 
-    <section id="privacy" class="privacy-section section-wrap"><div class="privacy-symbol">⌂</div><div><div class="eyebrow">YOUR STUFF IS YOURS</div><h2>Private by nature.</h2><p>Saved pages, reminders, tasks, notes, and settings stay in your Chrome profile on your device. TabSave doesn’t send them to a server or sync them to other devices.</p></div><div class="privacy-badge"><span>◉</span> No account needed</div></section>
+    <section id="backup-guide" class="backup-guide-section section-wrap">
+      <div class="eyebrow">A QUICK SAFETY STEP</div><h2>Back up before you update.</h2><p class="backup-intro">Your data normally stays in Chrome when TabSave updates. An export gives you a copy just in case.</p>
+      <ol class="backup-steps"><li><span>01</span><p>Open Chrome and click the <strong>TabSave</strong> icon.</p></li><li><span>02</span><p>Click the <strong>gear</strong> in the top corner to open settings.</p></li><li><span>03</span><p>Choose <strong>Export</strong>. Keep the downloaded JSON backup somewhere you can find it.</p></li><li><span>04</span><p>After updating, open TabSave settings, choose <strong>Import</strong>, and select that backup file if you need to restore your data.</p></li></ol>
+      <p class="backup-private"><strong>Keep your backup private.</strong> It can contain saved page addresses and your quick notes.</p>
+    </section>
+
+    <section id="community" class="community-section">
+      <div class="section-wrap community-wrap">
+        <div class="community-intro"><div class="eyebrow">NOTES FROM THE COMMUNITY</div><h2>Leave a little feedback.</h2><p>Share what’s working or what could be better. Comments are public so everyone can read them.</p><p class="community-safety">Sign in with GitHub, Google, or a TabSave account. Pick a screen name; comments and ratings are public. Don’t post private details like your email, full name, school, or home address. Use Report to flag a comment for the site owner.</p></div>
+        <div class="comments-box">
+          <div class="comments-toolbar"><span id="comment-count">0 comments</span><div class="sign-in-actions"><button id="github-signin" class="social-button github-button" type="button">GitHub</button><button id="google-signin" class="social-button google-button" type="button">Google</button><button id="account-open" class="social-button account-button" type="button">TabSave account</button></div><button id="github-signout" class="text-link" type="button" hidden>Sign out</button></div>
+          <p id="comments-status" class="comments-status" role="status" aria-live="polite">Comments are being set up.</p>
+          <form id="comment-form" class="comment-form" hidden>
+            <label for="comment-display-name">Screen name <span>(public; don’t use your full name)</span></label><input id="comment-display-name" maxlength="40" placeholder="Choose a nickname" required>
+            <label for="comment-body">Your comment</label><textarea id="comment-body" maxlength="1000" placeholder="What do you think of TabSave?" required></textarea>
+            <div class="comment-form-footer"><label for="comment-rating">Rating <span>(optional)</span><select id="comment-rating"><option value="">No rating</option><option value="1">1 / 10</option><option value="2">2 / 10</option><option value="3">3 / 10</option><option value="4">4 / 10</option><option value="5">5 / 10</option><option value="6">6 / 10</option><option value="7">7 / 10</option><option value="8">8 / 10</option><option value="9">9 / 10</option><option value="10">10 / 10</option></select></label><button class="button button-primary" type="submit">Post comment</button></div>
+          </form>
+          <div id="comments-list" class="comments-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="privacy-section section-wrap"><div class="privacy-symbol">⌂</div><div><div class="eyebrow">YOUR STUFF IS YOURS</div><h2>Private by nature.</h2><p>The extension keeps your tabs, reminders, tasks, and notes in your Chrome profile. Website comments are public and stored in the site owner’s Supabase project. For a TabSave account, Supabase Auth receives your email for sign-in; OAuth sign-in uses Google or GitHub. Your email is never shown in comments.</p></div><div class="privacy-badge"><span>◉</span> Extension works without an account</div></section>
 
     <section class="final-cta section-wrap"><div class="final-spark">✳</div><div class="eyebrow">MAKE ROOM FOR WHAT’S NEXT</div><h2>Your tabs called.<br><em>They’d like a little order.</em></h2><a class="button button-primary" href="tabsave.zip" download>Get TabSave <span aria-hidden="true">↓</span></a><p>Free to use · Made for Chrome</p></section>
   </main>
 
-  <footer class="site-footer"><a class="brand" href="#top"><img src="logo.svg" alt=""><span>TabSave<span class="dot">.</span></span></a><span>Made for a more thoughtful internet.</span><a href="README.txt">Install help</a><span class="copyright">© 2026 TabSave</span></footer>
+  <dialog id="account-dialog" class="site-dialog"><form id="account-form"><button id="account-close" class="dialog-close" type="button" aria-label="Close">×</button><div class="eyebrow">TABSave ACCOUNT</div><h2 id="account-dialog-title">Create an account</h2><p class="account-note">Use a screen name, not your full name. Your email stays private.</p><label for="account-name">Screen name</label><input id="account-name" maxlength="40" autocomplete="nickname" placeholder="A nickname others will see"><label for="account-email">Email</label><input id="account-email" type="email" autocomplete="email" required><label for="account-password">Password</label><input id="account-password" type="password" minlength="8" autocomplete="new-password" required><div class="account-dialog-actions"><button id="account-mode-toggle" class="text-link" type="button">Already have an account? Sign in</button><button id="account-submit" class="button button-primary" type="submit">Create account</button></div><p id="account-status" class="account-status" role="status" aria-live="polite"></p></form></dialog>
+  <dialog id="report-dialog" class="site-dialog"><form id="report-form"><button id="report-close" class="dialog-close" type="button" aria-label="Close">×</button><div class="eyebrow">COMMUNITY CARE</div><h2>Report this comment</h2><p class="account-note">Reports are private and go to the site owner for review.</p><label for="report-reason">Reason</label><select id="report-reason"><option>Spam or advertising</option><option>Personal information</option><option>Harassment or bullying</option><option>Other</option></select><label for="report-details">Details <span>(optional)</span></label><textarea id="report-details" maxlength="500" placeholder="Add context for the site owner"></textarea><button class="button button-primary" type="submit">Send report</button><p id="report-status" class="account-status" role="status" aria-live="polite"></p></form></dialog>
+  <footer class="site-footer"><a class="brand" href="#top"><img src="logo.svg" alt=""><span>TabSave<span class="dot">.</span></span></a><span>Made for a more thoughtful internet.</span><a href="README.txt">Install help</a><a href="COMMENTS-SETUP.txt">Comments setup</a><span class="copyright">© 2026 TabSave</span></footer>
+  <script src="theme.js"></script>
+  <script src="comments-config.js"></script>
+  <script type="module" src="comments.js"></script>
 </body>
 </html>
